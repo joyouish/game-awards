@@ -118,7 +118,8 @@
   }
 
   function showError(message) {
-    const error = document.getElementById("submit-error");
+    const targetId = currentStep === "picks" ? "picks-error" : "submit-error";
+    const error = document.getElementById(targetId);
     error.textContent = message;
     error.hidden = !message;
   }
