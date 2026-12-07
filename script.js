@@ -220,14 +220,17 @@
     submitButton.textContent = "Enviando…";
     showError("");
     const predictions = {};
+    const predictionNames = {};
     categories.forEach((category) => {
       const choice = form.querySelector('input[name="category-' + category.id + '"]:checked');
       predictions[category.id] = choice ? choice.value : "";
+      predictionNames[category.id] = category.name;
     });
     const payload = {
       edition: config.editionLabel || "",
       nickname: nickname.value.trim(),
       predictions,
+      predictionNames,
       extraBets: selectedExtras().map((input) => input.value),
       submittedAt: new Date().toISOString()
     };
