@@ -18,11 +18,11 @@
   const categoriesRoot = document.getElementById("categories");
   const extrasRoot = document.getElementById("extras");
   const currentStepNames = ["identity", "picks", "review"];
-  const headings = { identity: "IdentificaÃ§Ã£o", picks: "Suas previsÃµes", review: "RevisÃ£o", success: "ConfirmaÃ§Ã£o" };
+  const headings = { identity: "Identificação", picks: "Suas previsões", review: "Revisão", success: "Confirmação" };
   let currentStep = "identity";
   let submitting = false;
 
-  document.getElementById("edition-label").textContent = config.editionLabel || "EDIÃ‡ÃƒO";
+  document.getElementById("edition-label").textContent = config.editionLabel || "EDIÇÃO";
   document.getElementById("category-points").textContent = String(scoring.category);
   document.getElementById("extra-points").textContent = String(scoring.extra);
   document.getElementById("extra-points-copy").textContent = String(scoring.extra);
@@ -112,7 +112,7 @@
     document.getElementById("step-heading").textContent = headings[name];
     const isSuccess = name === "success";
     const index = currentStepNames.indexOf(name);
-    document.getElementById("step-count").textContent = isSuccess ? "âœ“" : "0" + (index + 1) + " / 03";
+    document.getElementById("step-count").textContent = isSuccess ? "✓" : "0" + (index + 1) + " / 03";
     document.querySelectorAll("[data-progress]").forEach((item) => {
       const itemIndex = currentStepNames.indexOf(item.dataset.progress);
       item.classList.toggle("is-current", itemIndex === index);
@@ -159,12 +159,12 @@
     const notice = document.getElementById("integration-notice");
     if (!endpointUrl) {
       notice.className = "integration-notice is-pending";
-      notice.textContent = "Envio ainda nÃ£o configurado. Este protÃ³tipo nÃ£o enviarÃ¡ nem salvarÃ¡ suas respostas.";
+      notice.textContent = "Envio ainda não configurado. Este protótipo não enviará nem salvará suas respostas.";
       submitButton.disabled = true;
       submitButton.setAttribute("aria-describedby", "integration-notice");
     } else {
       notice.className = "integration-notice";
-      notice.textContent = "Ao enviar, suas escolhas serÃ£o encaminhadas ao sistema configurado.";
+      notice.textContent = "Ao enviar, suas escolhas serão encaminhadas ao sistema configurado.";
       submitButton.disabled = false;
       submitButton.removeAttribute("aria-describedby");
     }
@@ -175,11 +175,11 @@
     if (missing) {
       const matching = Array.from(categoriesRoot.querySelectorAll(".category-card")).find((card) => card.textContent.includes(missing.name));
       if (matching) matching.scrollIntoView({ behavior: "smooth", block: "center" });
-      showError("Escolha uma opÃ§Ã£o em cada categoria antes de continuar.");
+      showError("Escolha uma opção em cada categoria antes de continuar.");
       return false;
     }
     if (selectedExtras().length > scoring.extraLimit) {
-      showError("VocÃª pode marcar no mÃ¡ximo " + scoring.extraLimit + " apostas extras.");
+      showError("Você pode marcar no máximo " + scoring.extraLimit + " apostas extras.");
       return false;
     }
     showError("");
@@ -223,14 +223,14 @@
     });
     document.getElementById("extra-counter").textContent = chosen.length + "/" + scoring.extraLimit;
     const feedback = document.getElementById("extras-feedback");
-    feedback.textContent = chosen.length >= scoring.extraLimit ? "Limite atingido. Desmarque uma opÃ§Ã£o para escolher outra." : "";
+    feedback.textContent = chosen.length >= scoring.extraLimit ? "Limite atingido. Desmarque uma opção para escolher outra." : "";
   });
 
   submitButton.addEventListener("click", async () => {
     if (!endpointUrl || submitting || !validatePicks()) return;
     submitting = true;
     submitButton.disabled = true;
-    submitButton.textContent = "Enviandoâ€¦";
+    submitButton.textContent = "Enviando…";
     showError("");
     const predictions = {};
     const predictionNames = {};
@@ -257,10 +257,10 @@
       });
       const result = await response.json();
       const successField = (config.submission && config.submission.successField) || "ok";
-      if (!response.ok || result[successField] !== true) throw new Error("O sistema nÃ£o confirmou o registro.");
+      if (!response.ok || result[successField] !== true) throw new Error("O sistema não confirmou o registro.");
       setStep("success");
     } catch (error) {
-      showError("NÃ£o foi possÃ­vel confirmar o envio. Suas escolhas continuam nesta tela; tente novamente quando a conexÃ£o estiver disponÃ­vel.");
+      showError("Não foi possível confirmar o envio. Suas escolhas continuam nesta tela; tente novamente quando a conexão estiver disponível.");
       submitButton.disabled = false;
       submitButton.textContent = "Tentar novamente";
     } finally {
