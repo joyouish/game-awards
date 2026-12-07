@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="description" content="Faça suas previsões para a noite do The Game Awards no bolão da comunidade.">
+  <title>The Game Awards — Community Predictions</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="The Game Awards Community Predictions, início">
+      <span class="wordmark-mark" aria-hidden="true">✦</span>
+      <span>COMMUNITY<span class="wordmark-divider">/</span>PREDICTIONS</span>
+    </a>
+    <span class="edition-pill" id="edition-label">EDIÇÃO DEMONSTRATIVA</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> O bolão da comunidade</p>
+      <h1 id="page-title">THE GAME AWARDS <span>— COMMUNITY PREDICTIONS</span></h1>
+      <p class="hero-copy">Escolha quem leva os prêmios, arrisque três palpites extras e confira tudo antes de enviar.</p>
+      <div class="scoring-strip" aria-label="Regras de pontuação">
+        <span><strong id="category-points">1</strong> ponto por categoria</span>
+        <span class="strip-separator" aria-hidden="true">/</span>
+        <span><strong id="extra-points">2</strong> pontos por aposta extra</span>
+        <span class="strip-separator" aria-hidden="true">/</span>
+        <span>até <strong id="extra-limit">3</strong> extras</span>
+      </div>
+    </section>
+
+    <section class="intro-card panel" id="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">UMA NOITE. SEUS PALPITES.</p>
+        <h2 id="intro-title">Entre na disputa.</h2>
+        <p>Use seu nome do Discord, faça suas escolhas e revise o cartão. Leva só alguns minutos.</p>
+      </div>
+      <div class="intro-action">
+        <button class="button button-primary" id="start-button" type="button">Começar previsões <span aria-hidden="true">↗</span></button>
+        <p class="microcopy">Sem login. Suas escolhas só serão enviadas após sua confirmação.</p>
+      </div>
+    </section>
+
+    <form id="prediction-form" class="panel prediction-panel" hidden novalidate>
+      <div class="form-topline">
+        <div>
+          <p class="eyebrow">SEU CARTÃO DE PREVISÕES</p>
+          <h2 id="step-heading">Identificação</h2>
+        </div>
+        <span class="step-count" id="step-count">01 / 03</span>
+      </div>
+      <ol class="progress-list" aria-label="Etapas do formulário">
+        <li class="is-current" data-progress="identity"><span>01</span> Você</li>
+        <li data-progress="picks"><span>02</span> Previsões</li>
+        <li data-progress="review"><span>03</span> Revisão</li>
+      </ol>
+      <p class="demo-notice" id="demo-notice"><span aria-hidden="true">ⓘ</span> Protótipo: categorias e indicados abaixo são exemplos. A lista oficial será adicionada pelo organizador.</p>
+
+      <section class="form-step" data-step-section="identity" aria-labelledby="identity-heading">
+        <div class="step-intro">
+          <p class="eyebrow">PRIMEIRO, QUEM É VOCÊ?</p>
+          <h3 id="identity-heading">Seu nome na noite.</h3>
+          <p>Digite o nickname que você usa no Discord para identificarmos seu cartão.</p>
+        </div>
+        <label class="field-label" for="nickname">Nickname do Discord <span aria-hidden="true">*</span></label>
+        <input id="nickname" name="nickname" type="text" autocomplete="nickname" maxlength="40" required placeholder="Ex.: player_one">
+        <p class="field-hint">Máximo de 40 caracteres.</p>
+      </section>
+
+      <section class="form-step" data-step-section="picks" aria-labelledby="picks-heading" hidden>
+        <div class="step-intro">
+          <p class="eyebrow">FAÇA SUAS ESCOLHAS</p>
+          <h3 id="picks-heading">Quem leva a estatueta?</h3>
+          <p>Escolha uma opção em cada categoria. As opções desta edição ainda são demonstrativas.</p>
+        </div>
+        <div id="categories" class="category-list"></div>
+        <div class="extras-heading">
+          <div>
+            <p class="eyebrow">SEÇÃO ESPECIAL</p>
+            <h3>Apostas extras</h3>
+          </div>
+          <span class="counter" id="extra-counter" aria-live="polite">0/3</span>
+        </div>
+        <p class="section-hint">Marque até três acontecimentos. Cada acerto vale <span id="extra-points-copy">2</span> pontos.</p>
+        <div id="extras" class="extras-list"></div>
+        <p class="inline-feedback" id="extras-feedback" aria-live="polite"></p>
+      </section>
+
+      <section class="form-step" data-step-section="review" aria-labelledby="review-heading" hidden>
+        <div class="step-intro">
+          <p class="eyebrow">CONFIRA ANTES DE ENVIAR</p>
+          <h3 id="review-heading">Seu cartão está pronto?</h3>
+          <p>Você ainda pode voltar e mudar qualquer escolha.</p>
+        </div>
+        <div class="review-nickname"><span>PARTICIPANTE</span><strong id="review-nickname"></strong></div>
+        <div id="review-categories" class="review-list"></div>
+        <div class="review-extra-block">
+          <div class="review-extra-title"><span>APOSTAS EXTRAS</span><strong id="review-extra-count">0/3</strong></div>
+          <ul id="review-extras"></ul>
+        </div>
+        <div class="integration-notice" id="integration-notice" role="status"></div>
+        <p class="form-error" id="submit-error" role="alert" hidden></p>
+      </section>
+
+      <section class="form-step success-step" data-step-section="success" aria-labelledby="success-heading" hidden>
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">CARTÃO REGISTRADO</p>
+        <h3 id="success-heading">Previsões enviadas.</h3>
+        <p>Seu cartão foi confirmado pelo sistema. Boa sorte na noite do evento.</p>
+      </section>
+
+      <div class="form-actions" id="form-actions">
+        <button class="button button-quiet" id="back-button" type="button" hidden>← Voltar</button>
+        <button class="button button-primary" id="next-button" type="button">Continuar <span aria-hidden="true">→</span></button>
+        <button class="button button-primary" id="submit-button" type="button" hidden>Enviar previsões <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <span>FEITO PELA COMUNIDADE, PARA A COMUNIDADE.</span>
+    <span>Sem vínculo oficial com o The Game Awards.</span>
+  </footer>
+</body>
+</html>
