@@ -6,6 +6,15 @@
   const musicButton = document.getElementById("music-toggle");
   const musicIcon = musicButton.querySelector(".music-toggle-icon");
   const musicStatus = document.getElementById("music-status");
+track.autoplay = true;
+  track.play().then(() => {
+    musicButton.setAttribute("aria-pressed", "true");
+    musicButton.setAttribute("aria-label", "Pausar Run Away With Me");
+    musicIcon.textContent = "Ⅱ";
+    musicStatus.textContent = "TOCANDO EM LOOP";
+  }).catch(() => {
+    musicStatus.textContent = "TOQUE PARA INICIAR · LOOP";
+  });
   musicButton.addEventListener("click", async () => {
     if (track.paused) {
       try {
