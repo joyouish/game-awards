@@ -1,3 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="description" content="Entre no bolão do Joyverso para o The Game Awards 2026. Quinta-feira, 10 de dezembro, às 21h30 no Discord.">
+  <title>Bolão do Joyverso — The Game Awards 2026</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="Bolão do Joyverso, início">
+      <span class="wordmark-mark" aria-hidden="true">✦</span>
+      <span>JOYVERSO<span class="wordmark-divider">/</span>BOLÃO</span>
+    </a>
+    <span class="edition-pill" id="edition-label">JOYVERSO · TGA 2026</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-editorial">
+        <div class="hero-copy-column">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> A NOITE DO TGA É NO JOYVERSO</p>
+          <h1 id="page-title">QUEM VAI<br><span>LEVAR TUDO?</span></h1>
+          <p class="hero-copy">Trinta categorias, com três palpites extras para deixar mais desafiador, já que todo mundo sabe que GTA VI vai levar tudo nas principais.</p>
+          <div class="event-stamp"><span class="event-day">QUI <b>10</b> DEZ</span><span class="event-time">21:30 <small>EM PONTO</small></span><span class="event-place">AO VIVO<br>NO DISCORD DO JOYVERSO</span></div>
+          <a class="hero-cta" href="#intro">MONTAR MEU CARTÃO <span aria-hidden="true">↘</span></a>
+          <div class="scoring-strip" aria-label="Regras de pontuação">
+            <span><strong id="category-points">1</strong> ponto por categoria</span><i aria-hidden="true"></i>
+            <span><strong id="extra-points">2</strong> pontos por extra</span><i aria-hidden="true"></i>
+            <span>até <strong id="extra-limit">3</strong> extras</span>
+          </div>
+        </div>
+        <div class="reference-mosaic" aria-label="Universo visual do Joyverso">
+          <div class="art-frame art-frame-main">
+            <img src="https://assets.thegameawards.com/2026/11/5671c9cc-gta6.jpg" alt="Arte oficial de Grand Theft Auto VI" fetchpriority="high">
+            <span class="frame-index">01 / 03</span><span class="frame-caption">A CIDADE NÃO DORME<br><b>GTA VI ENERGY</b></span>
+          </div>
+          <figure class="reference-card reference-tasha">
+            <img data-tasha-art data-source="./assets/tasha-ace-combat.jpg.b64" alt="Personagem de cabelo rosa em um hangar" loading="lazy">
+            <figcaption><span>JOYVERSO APRESENTA</span></figcaption>
+          </figure>
+          <figure class="reference-card reference-ace">
+            <img src="https://assets.thegameawards.com/2026/11/f4ba04c5-ace_combat_8.png" alt="Arte de Ace Combat 8: Wings of Theve" loading="lazy">
+            <figcaption><span>VAI COMEÇAR</span><strong>21h30 em ponto.</strong></figcaption>
+          </figure>
+          <div class="prize-badge" aria-label="Prêmio: vale-presente Steam de 50 reais"><span>PRÊMIO DO BOLÃO</span><strong>STEAM</strong><b>R$ 50</b><small>PARA O VENCEDOR</small></div>
+          <span class="art-coordinate">DISCORD · 10.12.26</span>
+        </div>
+      </div>
+      <div class="marquee" aria-label="Trinta categorias, três palpites extras, uma noite no Joyverso"><div class="marquee-track" aria-hidden="true"><span>30 CATEGORIAS</span><b>✳</b><span>3 PALPITES EXTRAS</span><b>✳</b><span>UMA NOITE NO JOYVERSO</span><b>✳</b><span>30 CATEGORIAS</span><b>✳</b><span>3 PALPITES EXTRAS</span><b>✳</b><span>UMA NOITE NO JOYVERSO</span><b>✳</b></div></div>
+    </section>
+
+    <section class="intro-card panel" id="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">SEU MOMENTO DE BRILHAR</p>
+        <h2 id="intro-title">Bora cravar os palpites?</h2>
+        <p>Use seu nome do Discord, faça suas escolhas e revise o cartão. Leva só alguns minutos.</p>
+      </div>
+      <div class="intro-action">
+        <button class="button button-primary" id="start-button" type="button">Começar previsões <span aria-hidden="true">↗</span></button>
+        <p class="microcopy">Sem login. Suas escolhas só serão enviadas após sua confirmação.</p>
+      </div>
+    </section>
+
+    <form id="prediction-form" class="panel prediction-panel" hidden novalidate>
+      <div class="form-topline">
+        <div>
+          <p class="eyebrow">SEU CARTÃO DE PREVISÕES</p>
+          <h2 id="step-heading">Identificação</h2>
+        </div>
+        <span class="step-count" id="step-count">01 / 03</span>
+      </div>
+      <ol class="progress-list" aria-label="Etapas do formulário">
+        <li class="is-current" data-progress="identity"><span>01</span> Você</li>
+        <li data-progress="picks"><span>02</span> Previsões</li>
+        <li data-progress="review"><span>03</span> Revisão</li>
+      </ol>
+      <p class="demo-notice" id="demo-notice"><span aria-hidden="true">✳</span> Indicações oficiais do The Game Awards 2026. Escolha uma opção por categoria; os palpites extras são opcionais.</p>
+
+      <section class="form-step" data-step-section="identity" aria-labelledby="identity-heading">
+        <div class="step-intro">
+          <p class="eyebrow">PRIMEIRO, QUEM É VOCÊ?</p>
+          <h3 id="identity-heading">Seu nome na noite.</h3>
+          <p>Digite o nickname que você usa no Discord para identificarmos seu cartão.</p>
+        </div>
+        <label class="field-label" for="nickname">Nickname do Discord <span aria-hidden="true">*</span></label>
+        <input id="nickname" name="nickname" type="text" autocomplete="nickname" maxlength="40" required placeholder="Ex.: player_one">
+        <p class="field-hint">Máximo de 40 caracteres.</p>
+      </section>
+
+      <section class="form-step" data-step-section="picks" aria-labelledby="picks-heading" hidden>
+        <div class="step-intro">
+          <p class="eyebrow">FAÇA SUAS ESCOLHAS</p>
+          <h3 id="picks-heading">Quem leva a estatueta?</h3>
+          <p>Escolha quem merece levar o prêmio em cada categoria. Seu cartão fica salvo só depois de você confirmar o envio.</p>
+        </div>
+        <div id="categories" class="category-list"></div>
+        <p class="form-error" id="picks-error" role="alert" hidden></p>
+        <div class="extras-heading">
+          <div>
+            <p class="eyebrow">SEÇÃO ESPECIAL</p>
+            <h3>Apostas extras</h3>
+          </div>
+          <span class="counter" id="extra-counter" aria-live="polite">0/3</span>
+        </div>
+        <p class="section-hint">Marque até três acontecimentos. Cada acerto vale <span id="extra-points-copy">2</span> pontos.</p>
+        <div id="extras" class="extras-list"></div>
+        <p class="inline-feedback" id="extras-feedback" aria-live="polite"></p>
+      </section>
+
+      <section class="form-step" data-step-section="review" aria-labelledby="review-heading" hidden>
+        <div class="step-intro">
+          <p class="eyebrow">CONFIRA ANTES DE ENVIAR</p>
+          <h3 id="review-heading">Seu cartão está pronto?</h3>
+          <p>Você ainda pode voltar e mudar qualquer escolha.</p>
+        </div>
+        <div class="review-nickname"><span>PARTICIPANTE</span><strong id="review-nickname"></strong></div>
+        <div id="review-categories" class="review-list"></div>
+        <div class="review-extra-block">
+          <div class="review-extra-title"><span>APOSTAS EXTRAS</span><strong id="review-extra-count">0/3</strong></div>
+          <ul id="review-extras"></ul>
+        </div>
+        <div class="integration-notice" id="integration-notice" role="status"></div>
+        <p class="form-error" id="submit-error" role="alert" hidden></p>
+      </section>
+
+      <section class="form-step success-step" data-step-section="success" aria-labelledby="success-heading" hidden>
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">CARTÃO REGISTRADO</p>
+        <h3 id="success-heading">Previsões enviadas.</h3>
+        <p>Seu cartão foi confirmado pelo sistema. Boa sorte na noite do evento.</p>
+      </section>
+
+      <div class="form-actions" id="form-actions">
+        <button class="button button-quiet" id="back-button" type="button" hidden>← Voltar</button>
+        <button class="button button-primary" id="next-button" type="button">Continuar <span aria-hidden="true">→</span></button>
+        <button class="button button-primary" id="submit-button" type="button" hidden>Enviar previsões <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <span>FEITO PELA COMUNIDADE, PARA A COMUNIDADE.</span>
+    <span>Sem vínculo oficial com o The Game Awards.</span>
+  </footer>
+</body>
+</html>
+
+STYLES
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -90,8 +244,11 @@ h1 span { display: inline-block; padding-top: .11em; color: transparent; -webkit
 .reference-ace { bottom: 1%; left: -2px; width: 200px; height: 148px; transform: rotate(-3deg); }
 .reference-ace img { object-position: center 41%; }
 .reference-ace figcaption { inset: auto 12px 10px; }
-.art-orbit { position: absolute; z-index: 3; top: 13%; left: -9px; width: 86px; height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(229,255,104,.72); border-radius: 50%; color: var(--acid); background: rgba(11,10,12,.7); font-family: var(--mono); font-size: .42rem; line-height: 1.15; letter-spacing: .1em; transform: rotate(-12deg); backdrop-filter: blur(10px); }
-.art-orbit b { font-size: 1.5rem; line-height: 1; }
+.prize-badge { position: absolute; z-index: 3; top: 13%; left: -9px; width: 128px; display: grid; gap: 3px; padding: 12px 13px 11px; border: 1px solid rgba(229,255,104,.7); color: var(--acid); background: rgba(11,10,12,.84); box-shadow: 0 12px 36px rgba(0,0,0,.38); transform: rotate(-5deg); backdrop-filter: blur(10px); }
+.prize-badge span, .prize-badge small { font-family: var(--mono); font-size: .42rem; letter-spacing: .1em; }
+.prize-badge strong { color: #fff; font-family: var(--display); font-size: 1.22rem; line-height: .95; letter-spacing: .09em; }
+.prize-badge b { color: var(--acid); font-family: var(--display); font-size: 2rem; line-height: .9; }
+.prize-badge small { color: #c7c0c6; font-size: .37rem; }
 .art-coordinate { position: absolute; right: 0; bottom: 3px; color: #938a91; font-family: var(--mono); font-size: .49rem; letter-spacing: .12em; writing-mode: vertical-rl; }
 .marquee { position: relative; left: 50%; width: 100vw; overflow: hidden; margin: 7px -50vw 38px; border-block: 1px solid rgba(229,255,104,.42); color: var(--acid); background: #11120c; transform: rotate(-1deg) scale(1.02); }
 .marquee-track { width: max-content; display: flex; align-items: center; gap: 32px; padding: 13px 0; animation: marquee 28s linear infinite; font-family: var(--display); font-size: 1.17rem; font-weight: 700; letter-spacing: .12em; white-space: nowrap; }
@@ -102,9 +259,6 @@ h1 span { display: inline-block; padding-top: .11em; color: transparent; -webkit
 .intro-copy p:last-child { max-width: 540px; margin-bottom: 0; color: var(--muted); font-size: .83rem; line-height: 1.7; }
 .intro-copy .eyebrow { margin-bottom: 9px; }
 .intro-action { text-align: right; }
-.prize-note { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin: 0 0 12px; color: #a8a0a8; font-family: var(--mono); font-size: .51rem; letter-spacing: .1em; }
-.prize-note > span { color: var(--acid); font-size: .8rem; }
-.prize-note strong { padding: 5px 7px; border: 1px solid rgba(229,255,104,.28); color: var(--acid); font-size: .55rem; letter-spacing: .03em; }
 .button { min-height: 50px; display: inline-flex; justify-content: center; align-items: center; gap: 18px; padding: 0 20px; border: 1px solid transparent; border-radius: 1px; cursor: pointer; font-size: .73rem; font-weight: 800; letter-spacing: .05em; transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .button:hover:not(:disabled) { transform: translateY(-2px); }
 .button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
@@ -241,8 +395,10 @@ input[type="radio"], input[type="checkbox"] { width: 16px; height: 16px; flex: 0
   .reference-card figcaption { inset: auto 8px 9px; gap: 4px; }
   .reference-card figcaption span { font-size: .42rem; }
   .reference-card figcaption strong { font-size: 1.05rem; }
-  .art-orbit { top: 13%; left: 0; width: 65px; height: 65px; font-size: .35rem; }
-  .art-orbit b { font-size: 1.2rem; }
+  .prize-badge { top: 12%; left: 0; width: 106px; padding: 9px 10px; }
+  .prize-badge span, .prize-badge small { font-size: .34rem; }
+  .prize-badge strong { font-size: 1rem; }
+  .prize-badge b { font-size: 1.6rem; }
   .art-coordinate { right: 1px; font-size: .4rem; }
   .marquee { margin: 8px -50vw 31px; }
   .marquee-track { gap: 20px; padding: 10px 0; font-size: .95rem; }
@@ -251,7 +407,6 @@ input[type="radio"], input[type="checkbox"] { width: 16px; height: 16px; flex: 0
   .intro-copy h2 { font-size: 1.8rem; }
   .intro-copy p:last-child { font-size: .78rem; }
   .intro-action { text-align: left; }
-  .prize-note { justify-content: flex-start; flex-wrap: wrap; font-size: .47rem; }
   .microcopy { max-width: none; margin: 8px 0 0; }
   .prediction-panel { margin-top: 44px; padding: 21px 15px; }
   .form-topline h2 { font-size: 1.9rem; }
@@ -281,4 +436,3 @@ input[type="radio"], input[type="checkbox"] { width: 16px; height: 16px; flex: 0
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-
