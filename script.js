@@ -2,6 +2,29 @@
   "use strict";
 
   const config = window.GAME_AWARDS_CONFIG || {};
+  const track = document.getElementById("event-track");
+  const musicButton = document.getElementById("music-toggle");
+  const musicIcon = musicButton.querySelector(".music-toggle-icon");
+  const musicStatus = document.getElementById("music-status");
+  musicButton.addEventListener("click", async () => {
+    if (track.paused) {
+      try {
+        await track.play();
+        musicButton.setAttribute("aria-pressed", "true");
+        musicButton.setAttribute("aria-label", "Pausar Run Away With Me");
+        musicIcon.textContent = "Ⅱ";
+        musicStatus.textContent = "TOCANDO EM LOOP";
+      } catch {
+        musicStatus.textContent = "NÃO FOI POSSÍVEL TOCAR";
+      }
+    } else {
+      track.pause();
+      musicButton.setAttribute("aria-pressed", "false");
+      musicButton.setAttribute("aria-label", "Tocar Run Away With Me");
+      musicIcon.textContent = "▶";
+      musicStatus.textContent = "PAUSADO · LOOP";
+    }
+  });
   const tashaArt = document.querySelector("[data-tasha-art]");
   if (tashaArt) {
     fetch(tashaArt.dataset.source)
@@ -279,4 +302,3 @@
   renderCategories();
   renderExtras();
 })();
-
