@@ -85,8 +85,8 @@ h1 span { display: inline-block; padding-top: .11em; color: transparent; -webkit
 .reference-card figcaption { position: absolute; z-index: 1; inset: auto 12px 12px; display: grid; gap: 5px; }
 .reference-card figcaption span { color: var(--acid); font-family: var(--mono); font-size: .51rem; letter-spacing: .14em; }
 .reference-card figcaption strong { color: #fff; font-family: var(--display); font-size: 1.25rem; line-height: .95; letter-spacing: .005em; text-transform: uppercase; }
-.reference-enid { top: 8%; right: -2px; transform: rotate(4deg); }
-.reference-enid img { object-position: center 18%; }
+.reference-tasha { top: 8%; right: -2px; transform: rotate(4deg); }
+.reference-tasha img { object-position: center 25%; }
 .reference-ace { bottom: 1%; left: -2px; width: 200px; height: 148px; transform: rotate(-3deg); }
 .reference-ace img { object-position: center 41%; }
 .reference-ace figcaption { inset: auto 12px 10px; }
@@ -102,6 +102,9 @@ h1 span { display: inline-block; padding-top: .11em; color: transparent; -webkit
 .intro-copy p:last-child { max-width: 540px; margin-bottom: 0; color: var(--muted); font-size: .83rem; line-height: 1.7; }
 .intro-copy .eyebrow { margin-bottom: 9px; }
 .intro-action { text-align: right; }
+.prize-note { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin: 0 0 12px; color: #a8a0a8; font-family: var(--mono); font-size: .51rem; letter-spacing: .1em; }
+.prize-note > span { color: var(--acid); font-size: .8rem; }
+.prize-note strong { padding: 5px 7px; border: 1px solid rgba(229,255,104,.28); color: var(--acid); font-size: .55rem; letter-spacing: .03em; }
 .button { min-height: 50px; display: inline-flex; justify-content: center; align-items: center; gap: 18px; padding: 0 20px; border: 1px solid transparent; border-radius: 1px; cursor: pointer; font-size: .73rem; font-weight: 800; letter-spacing: .05em; transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .button:hover:not(:disabled) { transform: translateY(-2px); }
 .button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
@@ -233,7 +236,7 @@ input[type="radio"], input[type="checkbox"] { width: 16px; height: 16px; flex: 0
   .reference-mosaic { height: 94vw; min-height: 320px; max-height: 470px; margin: 10px -2px 12px; }
   .art-frame-main { inset: 15px 27px 30px 19px; }
   .reference-card { width: 28vw; height: 36vw; max-width: 150px; max-height: 190px; }
-  .reference-enid { top: 5%; right: 0; }
+  .reference-tasha { top: 5%; right: 0; }
   .reference-ace { bottom: 0; left: -3px; width: 38vw; height: 25vw; max-width: 180px; max-height: 125px; }
   .reference-card figcaption { inset: auto 8px 9px; gap: 4px; }
   .reference-card figcaption span { font-size: .42rem; }
@@ -248,6 +251,7 @@ input[type="radio"], input[type="checkbox"] { width: 16px; height: 16px; flex: 0
   .intro-copy h2 { font-size: 1.8rem; }
   .intro-copy p:last-child { font-size: .78rem; }
   .intro-action { text-align: left; }
+  .prize-note { justify-content: flex-start; flex-wrap: wrap; font-size: .47rem; }
   .microcopy { max-width: none; margin: 8px 0 0; }
   .prediction-panel { margin-top: 44px; padding: 21px 15px; }
   .form-topline h2 { font-size: 1.9rem; }
