@@ -81,10 +81,8 @@ h1 span { display: inline-block; padding-top: .11em; color: transparent; -webkit
 .art-frame-main::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent 8%, rgba(8,8,9,.89)); content: ""; }
 .art-frame-main img { width: 100%; height: 100%; object-fit: cover; object-position: 53% center; filter: saturate(.88); transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s; }
 .art-frame-main:hover img { transform: scale(1.035); filter: saturate(1.08); }
-.frame-index, .frame-caption { position: absolute; z-index: 1; font-family: var(--mono); }
+.frame-index { position: absolute; z-index: 1; font-family: var(--mono); }
 .frame-index { top: 18px; left: 18px; padding: 7px 9px; border: 1px solid rgba(255,255,255,.35); background: rgba(9,8,10,.35); font-size: .55rem; letter-spacing: .1em; backdrop-filter: blur(9px); }
-.frame-caption { right: 21px; bottom: 20px; color: rgba(255,255,255,.78); font-size: .59rem; line-height: 1.7; letter-spacing: .13em; text-align: right; }
-.frame-caption b { color: var(--pink-light); }
 .reference-card { position: absolute; z-index: 2; width: 176px; height: 222px; overflow: hidden; margin: 0; border: 1px solid rgba(255,255,255,.5); background: #151217; box-shadow: 0 18px 48px rgba(0,0,0,.55); }
 .reference-card::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(8,8,9,.93)); content: ""; pointer-events: none; }
 .reference-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
