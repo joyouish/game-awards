@@ -2,6 +2,13 @@
   "use strict";
 
   const config = window.GAME_AWARDS_CONFIG || {};
+  const tashaArt = document.querySelector("[data-tasha-art]");
+  if (tashaArt) {
+    fetch(tashaArt.dataset.source)
+      .then((response) => response.ok ? response.text() : Promise.reject(new Error("Image asset unavailable")))
+      .then((encoded) => { tashaArt.src = "data:image/jpeg;base64," + encoded.trim(); })
+      .catch(() => {});
+  }
   const scoring = config.scoring || { category: 1, extra: 2, extraLimit: 3 };
   const categories = Array.isArray(config.categories) ? config.categories : [];
   const extraBets = Array.isArray(config.extraBets) ? config.extraBets : [];
